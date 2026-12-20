@@ -1,0 +1,50 @@
+/* Phone layout (iPhone app and small browser windows): compact header, one-row tab bar with labels, tighter type. */
+@media screen and (max-width: 680px) {
+  html { scroll-padding-top: calc(52px + env(safe-area-inset-top, 0px)); }
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding-top: env(safe-area-inset-top, 0px);
+    /* No backdrop-filter here: it would turn the header into the containing block of the fixed tab bar. */
+    background: rgb(248 251 255 / .97);
+  }
+  .top-inner { min-height: 48px; }
+  .brand { font-size: 1.05rem; }
+  .brand-icon { width: 28px; height: 28px; }
+
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+  .top nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    padding: 5px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(4px, env(safe-area-inset-left, 0px));
+    padding-right: max(4px, env(safe-area-inset-right, 0px));
+  }
+  .top nav a {
+    font-size: .66rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    gap: 3px;
+    min-height: 48px;
+    padding: 5px 1px 3px;
+    border-radius: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top nav a svg { width: 22px; height: 22px; }
+  .top nav a[aria-current] { background: none; box-shadow: none; color: var(--blue); }
+  .top nav a[aria-current] svg { stroke-width: 2.2; }
+
+  main { padding-block: 14px 22px; }
+  .page-head h1, .result h1, .exam-start-heading h1 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.03em; }
+  .page-head p { font-size: .95rem; }
+  .exam-start-heading { margin-bottom: 12px; }
+  .section-head h2, .dashboard-section h2 { font-size: 1.15rem; }
+  .dashboard-section { margin-top: 22px; }
+  .overview-card h3, .module-card h3 { font-size: 1.02rem; }
+  .overview-card p, .module-card p { font-size: .9rem; }
+  .tile { width: 38px; height: 38px; }
+  .footer { padding-bottom: 10px; font-size: .78rem; }
+}

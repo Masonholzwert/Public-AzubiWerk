@@ -1,0 +1,15 @@
+/* Bodo, das AzubiWerk-Maskottchen */
+.page-head.has-bodo { position: relative; padding-right: 170px; min-height: 150px; }
+.page-head.has-bodo.exam-start-heading { padding-left: 170px; }
+.bodo { position: absolute; right: 4px; bottom: -6px; height: 158px; width: auto; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(23, 36, 58, .10)); animation: bodo-in .45s cubic-bezier(.2, .9, .3, 1.3) both; }
+.panel.result.has-bodo { position: relative; overflow: visible; }
+.bodo-result { right: 18px; bottom: 14px; height: 140px; }
+@keyframes bodo-in { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bodo { animation: none; } }
+@media (max-width: 640px) {
+  .page-head.has-bodo { padding-right: 104px; min-height: 112px; }
+  .page-head.has-bodo.exam-start-heading { padding-left: 104px; }
+  .bodo { height: 104px; }
+  .bodo-result { height: 92px; right: 10px; bottom: 10px; }
+}

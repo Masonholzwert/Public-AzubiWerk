@@ -1,0 +1,117 @@
+/* AzubiWerk graphics polish v2. Additive: loaded after style.css. One blue family throughout. */
+:root {
+  --tile-blue: linear-gradient(150deg, #3d8fdc 0%, #1d68b3 55%, #16559a 100%);
+  --tile-blue-soft: linear-gradient(150deg, #eef6fe 0%, #d9e9fa 100%);
+  --tile-depth: inset 0 1px 0 #ffffff59, inset 0 -1px 0 #0b3a7033, 0 4px 10px -4px #185fa780;
+  --card-shadow: 0 1px 2px #1f417c0d, 0 10px 28px -16px #1f417c40;
+  --card-shadow-hover: 0 2px 4px #1f417c10, 0 18px 36px -16px #1f417c55;
+}
+
+/* 1. Icon tiles: solid blue gradient chip, white icon, the same everywhere */
+.tile, .tile.lilac, .tile.peach, .tile.mint {
+  border-radius: 12px; background: var(--tile-blue) !important; color: #fff !important; box-shadow: var(--tile-depth);
+}
+.tile svg { width: 21px; height: 21px; stroke-width: 2; }
+.feature-head .tile { width: 54px; height: 54px; border-radius: 16px; }
+.feature-head .tile svg { width: 27px; height: 27px; }
+/* small tiles inside lists stay light so rows don't get heavy */
+.lesson-row .tile { background: var(--tile-blue-soft) !important; color: #175a9e !important; box-shadow: inset 0 0 0 1px #cfe0f3; }
+/* picker tile on the white "chosen job" pill */
+.exam-start-profile:not(.exam-start-onboarding) .occupation-trigger .tile { width: 40px; height: 40px; }
+
+/* 2. Cards: soft top sheen, deeper shadow, blue edge + lift on hover */
+.overview-card, .panel, .module-card {
+  box-shadow: var(--card-shadow);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 60%, #f6faff 100%);
+  border-color: #dbe6f2;
+}
+.overview-card { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.overview-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, #3d8fdc, #185fa7); opacity: 0; transition: opacity .2s ease;
+}
+.overview-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); border-color: #b5cfea; }
+.overview-card:hover::before { opacity: 1; }
+.overview-card h3 { font-size: 1.08rem; }
+.overview-link::after { content: "→"; display: inline-block; margin-left: 6px; transition: transform .2s ease; }
+.overview-card:hover .overview-link { text-decoration: none; }
+.overview-card:hover .overview-link::after { transform: translateX(4px); }
+
+/* 3. Section headings: small blue accent and a fading divider */
+.overview-section > h2, .overview-learning-head h2 { display: flex; align-items: center; gap: 10px; }
+.overview-section > h2::before, .overview-learning-head h2::before {
+  content: ""; width: 4px; height: 1.05em; border-radius: 4px; background: linear-gradient(180deg, #3d8fdc, #185fa7);
+}
+.overview-everyday { border-top: 0; position: relative; }
+.overview-everyday::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #a9c5e1 15%, #a9c5e1 85%, transparent);
+}
+
+/* 4. Job picker and AP1/AP2 switch */
+.exam-start-onboarding .occupation-trigger { box-shadow: inset 0 1px 0 #ffffff40, 0 12px 26px -12px #185fa7b0; }
+.exam-start-profile:not(.exam-start-onboarding) .occupation-trigger {
+  background: linear-gradient(180deg, #ffffff, #f3f8fe); border-color: #c4daf0; box-shadow: 0 8px 22px -14px #1f417c55;
+}
+.exam-start-switch { background: rgb(255 255 255 / .8); box-shadow: 0 6px 18px -12px #1f417c55, inset 0 0 0 1px #dbe6f2; }
+
+/* 5. Start screen (no job picked yet): blue illustration */
+.exam-start:has(.exam-start-onboarding) .exam-start-heading::before {
+  content: ""; display: block; width: 260px; height: 132px; margin: 4px auto 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 132'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23eef5fd'/%3E%3C/linearGradient%3E%3ClinearGradient id='p' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233d8fdc'/%3E%3Cstop offset='1' stop-color='%23165a9f'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='6' stdDeviation='7' flood-color='%231f417c' flood-opacity='.16'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='130' cy='120' rx='110' ry='9' fill='%23cfe0f4' opacity='.55'/%3E%3Cg filter='url(%23s)' transform='rotate(-8 52 70)'%3E%3Crect x='18' y='36' width='70' height='72' rx='14' fill='url(%23b)' stroke='%23d5e0ec'/%3E%3Crect x='32' y='54' width='42' height='6' rx='3' fill='%23a9c9ec'/%3E%3Crect x='32' y='67' width='34' height='6' rx='3' fill='%23d6e6f7'/%3E%3Crect x='32' y='80' width='38' height='6' rx='3' fill='%23d6e6f7'/%3E%3C/g%3E%3Cg filter='url(%23s)' transform='rotate(8 208 70)'%3E%3Crect x='172' y='36' width='70' height='72' rx='14' fill='url(%23b)' stroke='%23d5e0ec'/%3E%3Ccircle cx='207' cy='64' r='13' fill='%23d9e9fa'/%3E%3Cpath d='M200 64l5 5 9-10' fill='none' stroke='%23185fa7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='189' y='86' width='36' height='6' rx='3' fill='%23d6e6f7'/%3E%3C/g%3E%3Cg filter='url(%23s)'%3E%3Crect x='88' y='14' width='84' height='96' rx='18' fill='url(%23p)'/%3E%3Cpath d='M130 40l26 11-26 11-26-11z' fill='%23ffffff'/%3E%3Cpath d='M114 56v12c0 5 7 9 16 9s16-4 16-9V56l-16 7z' fill='%23ffffff' opacity='.85'/%3E%3Cpath d='M156 51v16' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='156' cy='69' r='3' fill='%23ffffff'/%3E%3Crect x='108' y='88' width='44' height='6' rx='3' fill='%23ffffff' opacity='.35'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 6. Empty state for saved reports */
+.lesson-list > .panel:only-child {
+  display: flex; align-items: center; gap: 14px; border-style: dashed; border-color: #b9cfe6;
+  background: linear-gradient(155deg, #ffffffcc, #f5f9feb3); box-shadow: none;
+}
+.lesson-list > .panel:only-child::before {
+  content: ""; flex: none; width: 44px; height: 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px #cfe0f3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23175a9e' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='4' width='12' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 10h6M9 14h4'/%3E%3C/svg%3E") center / 22px no-repeat, var(--tile-blue-soft);
+}
+.lesson-list > .panel:only-child p { margin: 0; }
+
+/* 7. Glossary: chevrons, open item highlighted */
+.glossary-list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.glossary-list summary::-webkit-details-marker { display: none; }
+.glossary-list summary::after {
+  content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; opacity: .7;
+}
+.glossary-list details[open] { border-color: #b5cfea; }
+.glossary-list details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+
+/* 8. Buttons and quiz */
+.button.primary { background-image: linear-gradient(180deg, #2a78c4, #185fa7); box-shadow: inset 0 1px 0 #ffffff40, 0 6px 14px -8px #185fa7cc; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #3d8fdc, #185fa7); }
+progress::-moz-progress-bar { background: linear-gradient(90deg, #3d8fdc, #185fa7); }
+.answer { transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.answer:enabled:hover { box-shadow: 0 4px 12px -8px #1f417c55; }
+.answer span { background: var(--tile-blue-soft); color: #175a9e; box-shadow: inset 0 0 0 1px #cfe0f3; border-radius: 8px; }
+.answer:enabled:hover span { background: var(--tile-blue); color: #fff; box-shadow: none; }
+.answer.correct span { background: #c9ecd7; color: #16543a; }
+.answer.incorrect span { background: #fbd9c5; color: #7d3518; }
+
+/* 9. Header: logo and active tab */
+.brand-icon { box-shadow: 0 2px 6px -2px #1f417c40; }
+.top nav a[aria-current] { background: linear-gradient(180deg, #f1f7fe, #e2effc); box-shadow: inset 0 0 0 1px #c4daf0, 0 1px 2px #1f417c14; }
+
+/* 10. Extra refinements (v2.1) */
+.module-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.module-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); border-color: #b5cfea; }
+.page-head > .tile { box-shadow: var(--tile-depth), 0 10px 24px -12px #185fa799; }
+.top { border-bottom-color: transparent; box-shadow: 0 1px 0 #dbe6f2, 0 8px 24px -20px #1f417c55; }
+.top nav a { transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.button.primary:hover { box-shadow: inset 0 1px 0 #ffffff40, 0 8px 18px -8px #185fa7e6; }
+.button.primary:active { box-shadow: inset 0 1px 2px #0b3a7040; }
+::selection { background: #cfe3f8; color: #0f3d6e; }
+:focus-visible { outline: 3px solid #3d8fdc80; outline-offset: 3px; border-radius: 6px; }
+html { scrollbar-color: #b5cfea transparent; }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-thumb { background: #c4daf0; border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #9fc0e3; }
+@media (prefers-reduced-motion: reduce) {
+  .overview-card, .module-card, .overview-link::after, .answer, .glossary-list summary::after { transition: none; }
+  .overview-card:hover, .module-card:hover { transform: none; }
+}
